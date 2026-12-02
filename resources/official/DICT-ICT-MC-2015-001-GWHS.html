@@ -1,0 +1,609 @@
+ 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en-US">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>ICT Memorandum Circular No. 2015-001 - RULES AND REGULATIONS ON MIGRATING TO THE GOVERNMENT WEB HOSTING SERVICE (GWHS) OF THE DEPARTMENT OF SCIENCE AND TECHNOLOGY&RSQUO;S INFORMATION AND COMMUNICATIONS TECHNOLOGY OFFICE (DOST-ICT OFFICE) - Supreme Court E-Library</title>
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/style.css" type="text/css" media="screen" />
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="feed/" />
+    <link rel="pingback" href="xmlrpc.php" />
+    <link rel="shortcut icon" href="https://elibrary.judiciary.gov.ph/assets/images/favicon.ico"/>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/jquery.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/superfish.min.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/supersubs.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/cookies.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/fontResizer.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/theme.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/section_menu.js"></script>
+
+    <!-- START DataTable -->
+
+        <!-- START LOAD SCRIPTS -->
+        
+        <!-- ✅ load jQuery ✅ -->
+        <!-- <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/jquery-3.7.1.min.js"></script> -->
+        <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/DataTables/datatables.css" type="text/css" media="screen" />
+        <!-- ✅ load DataTables ✅ -->
+        <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/DataTables/datatables.js"></script>
+
+        <!-- END LOAD SCRIPTS -->
+    
+        <!-- START RA -->
+        <script>
+            jQuery( function ($) {
+                $('#ra').DataTable({
+                    // Options go here
+                    "processing": true,
+                    //"stateSave": true,
+                    "serverSide": true,
+                    "order":[],
+                    "pagingType": "full_numbers",
+                    "ajax": {
+                        url: "https://elibrary.judiciary.gov.ph/republic_acts/fetch_ra",
+                        type: "POST",
+                        data:{  'csrf_test_name' : 'b63f8b065c192527781e9d851627a6ff' },
+                    },
+                    "columnDefs":[{
+                        "targets":[0, 2],
+                        "orderable":false,
+                        /*'targets': [2,],    // this will invoke the below function on all cells
+                        'createdCell': function(td, cellData, rowData, row, col) {
+                            // this will give each cell an ID
+                            $(td).attr('id', 'cms_default_document_title');
+                        },*/
+                    },],
+                });
+            });
+        </script>
+        <!-- END RA -->
+
+             <!-- START PHILREP -->
+        <script>
+            jQuery( function ($) {
+                $('#volumes').DataTable({
+                    "pagingType": "full_numbers",
+                    "order":[[0], "desc"],
+                    "columnDefs":[
+                        {
+							//Targets column 2 (Files column) and prevents from being
+							//orderable
+                            "targets":[2],
+                            "orderable":false,
+                        },
+                        {
+                            // Target column 1 and tells DataTables to order column 1
+							//using data from Column0
+                            "targets": [1],
+                            "orderData": [0],
+                        },
+						
+						{
+							//Hides column 0 and prevents it from being searchable.
+							target: [0],
+							visible: false,
+							searchable: false,
+						},
+                    ],
+                });
+            });
+        </script>
+
+        <!-- START CASE INDEX -->
+        <script>
+            jQuery( function ($) {
+                $('#caseindex').DataTable({
+                    "pagingType": "full_numbers",
+                    "order":[],
+                    "columnDefs":[{
+                        "targets":[0,1],
+                        "orderable":false,
+                    },],
+                });
+            });
+        </script>
+        <!-- END CASEINDEX -->
+
+        <!-- START LAWYERS LIST -->
+        <script>
+            jQuery( function ($) {
+                $('#lawlist').DataTable({
+                    // INITIALIZATION OPTIONS GO HERE.
+                    "processing": true,
+                    //"stateSave": true,
+                    "serverSide": true,
+                    // ORDERING IS ENABLED BUT THERE IS NO DEFAULT ORDER.
+                    "order":[],
+                    "pagingType": "full_numbers",
+                    "ajax": {
+                        url: "https://elibrary.judiciary.gov.ph/lawyers_list/fetch_lawlist",
+                        type: "POST",
+                        data:{  'csrf_test_name' : 'b63f8b065c192527781e9d851627a6ff' },
+                    },
+                    "columnDefs":[{
+                        // "targets" ARE THE TABLE COLUMNS THAT ARE TO BE INITIALIZED.
+                        // STARTING WITH 0 AS THE FIRST COLUMN. HERE, TARGETED COLUMNS ARE
+                        // 2, 3, 4.
+                        "targets":[2, 3, 4],
+                        // TARGETED COLUMNS ARE NOT ORDERABLE.
+                        "orderable":false,
+                        /*'targets': [2,],    // this will invoke the below function on all cells
+                        'createdCell': function(td, cellData, rowData, row, col) {
+                            // this will give each cell an ID
+                            $(td).attr('id', 'cms_default_document_title');
+                        },*/
+                    },],
+                });
+            });
+        </script>
+        <!-- END LAWYERS LIST -->
+
+        <!-- START DataTables STYLES -->
+    
+        <!-- START REPUBLIC ACTS STYLES-->
+        <style>
+            table#ra {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+            td#cms_default_document_title {
+                text-align: justify;
+            }
+        
+            td#cms_default_document_title:after {
+                content: "";
+                display: inline-block;
+                width: 100%;
+            }
+        </style>
+        <!-- END REPUBLIC ACTS START STYLES -->
+
+        <!-- START PHILREP STYLES -->
+        <style>
+            table#volumes {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+        </style>
+        <!-- END PHILREP STYLES -->
+
+        <!-- START CASEINDEX STYLES -->
+        <style>
+            table#caseindex {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+        </style>
+        <!-- END CASEINDEX STYLES -->
+
+        <!-- START LAWYERS LIST STYLES -->
+        <style>
+            table#lawlist {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.2em;
+            }
+            
+        </style>
+        <!-- END LAWYERS LIST STYLES -->
+
+        <!-- END DataTables STYLES -->
+    
+    <!-- END DataTable -->
+
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/mystyle.css" type="text/css" media="screen" />
+
+    
+    
+    <!-- remove 04.29.19 for console search-->
+    <!-- <meta name='robots' content='noindex,nofollow' /> -->
+
+    <link rel='stylesheet' id='wp_sidebarlogin_css_styles-css'  href='https://elibrary.judiciary.gov.ph/assets/css/style_login.css?ver=3.3.1' type='text/css' media='all' />
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/all.css">
+    <!-- jquery confirm -->
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/jquery-confirm.min.css">
+    <!-- jconfirm modal custom theme -->
+    <style>
+        .jconfirm.jconfirm-custom .jconfirm-bg{
+            background-color: rgba(13,0,45,0.95);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box{
+            color: #ccc;
+            text-align: center;
+            background-color: transparent;
+        }
+
+        /* Exclamation animation start */
+        .jconfirm.jconfirm-custom.jconfirm-open .jconfirm-box .jconfirm-title-c .jconfirm-icon-c {
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box div.jconfirm-title-c .jconfirm-icon-c {
+            -webkit-transition: -webkit-transform .5s;
+            transition: -webkit-transform .5s;
+            transition: transform .5s;
+            transition: transform .5s,-webkit-transform .5s;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            display: block;
+            margin-right: 0;
+            margin-left: 0;
+            margin-bottom: 10px;
+            font-size: 69px;
+            color: #ccc;
+        }
+        /* Exclamation animation end */
+
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-buttons button{
+            font-size: 16px;
+            border-radius: 2px;
+            background: rgb(13,0,45);
+            text-shadow: none;
+            border: none;
+            color: #ccc;
+            padding: 10px;
+            min-width: 100px;
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-buttons button:hover{
+            background: #ccc;
+            color: rgb(13,0,45);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-title-c{
+            font-family: Tahoma, Verdana, serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-content{
+            font-family: Tahoma, Verdana, serif;
+            text-align: justify;
+            font-size: 18px;
+        }
+        /* Targets content list item */
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-content li{
+            margin: 20px;
+        }
+        .jconfirm.jconfirm-my-theme .jconfirm-box .jconfirm-content-pane{
+        }
+    </style>
+
+<!-- FOR DTSEARCH -->
+<!-- START -->
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_help.html">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_pdfhelp.pdf">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_WebSearchForm.css">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_SearchResults.css">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_Utilities.js">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_SearchResults.js">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_WebSearchForm.js">
+<!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/searchforms/custom.css"> -->
+
+    <style type='text/css'>
+        body{
+            /*background-image:url(searchforms/images/bg-blue.jpg);*/
+            /*background-size: 100% auto;*/
+            background-position:center top;
+            background-color: #193C74;
+            background-repeat:no-repeat;
+            background-position:fixed;
+            /*font-family: "Trebuchet MS";*/
+            font-size:10px;
+            /*color:#FFFFFF;*/
+            margin:0px 0px 0px 0px;
+        }
+        .forms{
+            font-size:10px;
+            border:1px solid #000000;
+        }
+        #cont_left{
+            width: 250px;
+            height: 400px;
+            background-color: #fff;
+            margin-left: 3%;
+            margin-top: 12%;
+            position: relative;
+        }
+        #cont_main{
+            width: 900px;
+            height: 400px;
+            background-color: #fff;
+            top:153px;
+            left: 300px;
+            position: absolute;
+        }
+        table{
+            position: relative;
+            top: 3px;
+        }
+        #copyright{
+            position: fixed;
+            bottom:-1%;
+            right: 1%;
+            z-index: -10;
+        }
+        #bared{
+            position: fixed;
+            bottom:0px;
+            right: 0px;
+            z-index: -9;
+            background-color: #000;
+            width: 2000px;
+            height: 20px;
+            padding-bottom: 2px;
+            padding-right: 2px;
+        }
+        iframe{
+            display:block;
+        }
+        /*change font size from 60px to 40px*/
+        div#blog-line h1 a {font-family: Georgia, serif; font-size:40px;  color:#fff;} 
+
+        /*change font size from 40px to 14px, letter spacing from -2px to 1px*/
+        div#blog-line h1 {font:14px Arial, serif; padding:20px 0; margin:0; color:#fff; letter-spacing:1px;}
+    </style>
+    <script>
+        // this deletes the cookie when called
+        function Delete_Cookie( name, path, domain ) {
+        if ( Get_Cookie( name ) ) document.cookie = name + "=" +
+        ( ( path ) ? ";path=" + path : "") +
+        ( ( domain ) ? ";domain=" + domain : "" ) +
+        ";expires=Thu, 01-Jan-1970 00:00:01 GMT";
+        }
+    </script>
+<!-- FOR DTSEARCH -->
+<!-- END -->
+<script>
+
+</script>
+
+</head>
+<!-- <body onLoad="Delete_Cookie( name, path, domain )"> -->
+<body>
+
+<div id="outline">
+<div id="blog-line">
+    <!-- blog title and tag line -->
+    <h1><a href="https://elibrary.judiciary.gov.ph/">Supreme Court E-Library</a> <br /> Information At Your Fingertips</h1> 
+</div>
+
+<!-- page navigation -->
+<div id="nav" class="clearfix">
+    <ul class="sf-menu">
+        <!--Comment out to remove Home in the header
+        <li class="page_item "><a href="http://10.10.100.51">Home</a></li>-->
+        <li class="page_item page-item-11 current_page_item"><a href="https://elibrary.judiciary.gov.ph/">HOME</a></li>
+        <!-- <li class=""><a href="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/2023 Bar Passers.pdf">2023 Bar Passers</a></li> -->
+        <!-- <li class="page_item page-item-92"><a href="https://elibrary.judiciary.gov.ph/secquestion/secquestion_main">REGISTER HERE</a></li> -->
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/philippinereports">PHILIPPINE REPORTS E-BOOKS</a>
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/republic_acts">REPUBLIC ACTS</a>
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/chiefjusticelist/">CHIEF JUSTICES</a> 
+   <!-- <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/scjmain">JUDICIARY MEMORABILIA HALL</a> -->
+            <ul class="children">
+				 <!--<li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/incumbentjusticelist/">Incumbent Justices</a></li>-->
+				 <!--<li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/chiefjusticelist/">Chief Justices</a></li>-->
+                <!-- <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/associatejusticelist">Associate Justices</a></li> -->
+            </ul> 
+        </li>
+        <li class="page_item page-item-94"><a href="https://elibrary.judiciary.gov.ph/advisory/newsandadvisories/">NEWS & ADVISORIES</a></li>
+        <!--<li class="page_item page-item-544"><a href="links/">Links</a></li>-->
+        <li class="page_item page-item-546"><a href="https://elibrary.judiciary.gov.ph/sitemap/sitemap_main">SITE MAP</a></li>
+        <!--<li class="page_item page-item-548"><a href="feedback/">Feedback</a></li>-->
+        <li class="page_item page-item-84"><a href="https://elibrary.judiciary.gov.ph/aboutus/aboutus_main">ABOUT US</a>
+            <ul class='children'>
+                <li class="page_item page-item-86"><a href="https://elibrary.judiciary.gov.ph/aboutus/scelibrary">The Supreme Court E-Library</a></li>
+            <!-- <li class="page_item page-item-88"><a href="https://elibrary.judiciary.gov.ph/aboutus/elib_history">History of the E-Library</a></li> -->
+                <li class="page_item page-item-90"><a href="https://elibrary.judiciary.gov.ph/aboutus/elibrary_team">The E-Library Development Team</a></li>
+            </ul>
+        </li>
+        <!-- <li class="page_item page-item-548"><a href="https://elibrary.judiciary.gov.ph/contactus/contactus_main">CONTACT US</a></li> -->
+         
+    </ul>
+    <ul id="mail_rss">
+    <!--<li><a href="feed/">RSS</a></li>-->
+    </ul>           
+    <!-- ending header template -->
+</div>
+
+<div id="content" class="clearfix">
+<div id="right">
+<!-- FOR Toggle posts-->
+<p id="toggle-all"><a href="#" id="toggle" class="hide-all">Toggle posts</a></p>
+<!-- For FONT-SIZE changer  -->
+<p id="font-resize">
+<a id="default" href="#">A </a><a id="larger" href="#">A+ </a><a id="largest" href="#">A++</a>
+</p>
+<!-- widget -->
+
+<!---02/28/2022--->
+<!-- Search button only appears when not in the search page. -->
+<div id="wp_sidebarlogin-3" class="widget">
+    <p>
+        <!-- <STRONG>TO START</STRONG> click <STRONG>E-Library Search</STRONG>. -->
+        <center>
+            <b>CLICK THE IMAGE TO SEARCH</b>
+            <a href="https://elibrary.judiciary.gov.ph/search" target="_self">
+                <img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/search_button.png"  alt="Elibrary Search"  title="E-Library Search" />
+            </a>
+        </center>
+  </p>
+</div>
+
+<!-- For Advisory
+<div id="container_faq">
+
+    <table border='0'>
+    <tr valign='center'>
+        <td>ADVISORY:</td>
+    </tr>
+    <tr valign='center'>
+        <td><div align='justify'>The Supreme Court E-Library will undergo a system
+		maintenance on March 28-31, 2024 and will be inaccessible during this period.<br><br>
+		Thank you for your understanding!<br><br></div></td>
+		
+    </tr>   
+</table>
+</div>
+<br>
+-->
+
+
+<div id="container_faq">
+    <center>
+        <!--[<A HREF="https://elibrary.judiciary.gov.ph/secquestion/secquestion_main"><b>REGISTER</b></A>]  | [<A HREF="https://elibrary.judiciary.gov.ph/aboutus/faq"><b>FAQs</b></A>]
+        <b>CONTACT US</b><br>
+        <STRONG>(02)8524-2706</STRONG>-->
+    </center>
+    <table border='0'>
+    <tr valign='center'>
+        <td>CONTACT:</td>
+    </tr>
+    <tr valign='center'>
+        <td>Supreme Court of the Philippines <br>
+		    Library Services,<br> 
+			Padre Faura, Ermita, Manila, Philippines 1000</td>
+    </tr>
+    <tr valign='center'>
+        <td>(632) 8524-2706</td>
+    </tr>
+    <tr valign='center'>
+        <td>libraryservices.sc@judiciary.gov.ph<br></td>
+    </tr>
+</table>
+</div>
+
+<br>
+<div id="container_seal">
+
+<center><a href="https://npcregistration.privacy.gov.ph/certificate/organizationRegistration/64a7c5e47c2074390ec3ccb5" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/CORSeal.jpg"/></a></center>
+   
+</div>
+
+<div class="widget_quick">
+    
+<img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/header.png"/></a>
+    
+<a href="http://sc.judiciary.gov.ph/" title="Supreme Court of the Philippines" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/sc.png"  alt="Supreme Court of the Philippines"  title="Supreme Court of the Philippines" /></a>
+
+<a href="http://ca.judiciary.gov.ph/" title="Cour of Appeals" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/ca.png"  alt="Cour of Appeals"  title="Cour of Appeals" /></a>
+
+<a href="http://sb.judiciary.gov.ph/" title="Sandiganbayan" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/sb.png"  alt="Sandiganbayan"  title="Sandiganbayan" /></a>
+
+<a href="http://cta.judiciary.gov.ph/" title="Court of Tax Appeals" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/cta.png"  alt="Court of Tax Appeals"  title="Court of Tax Appeals" /></a></li>
+
+<a href="http://jbc.judiciary.gov.ph/" title="Judicial and Bar Council" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/jbc.png"  alt="Judicial and Bar Council"  title="Judicial and Bar Council" /></a>
+
+<a href="http://oca.judiciary.gov.ph/" title="Office of the Court Administrator" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/oca.png"  alt="Office of the Court Administrator"  title="Office of the Court Administrator" /></a>
+
+<a href="http://philja.judiciary.gov.ph/" title="Philippine Judicial Academy" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/philja.png"  alt="Philippine Judicial Academy"  title="Philippine Judicial Academy" /></a>
+
+<!--
+<a href="http://pmc.judiciary.gov.ph/" title="Philippine Meditation Center" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/pmc.png"  alt="Philippine Meditation Center"  title="Philippine Meditation Center" /></a>
+-->
+
+</div>
+
+<div id="linkcat-5" class="widget"><h4>Foreign Supreme Courts</h4>
+    <ul class='xoxo blogroll'>
+<li><a href="http://www.scourt.go.kr" target="_blank">Korea, South</a></li>
+<li><a href="http://www.kehakiman.gov.my/jugdment/fc/latest.shtml" target="_blank">Malaysia</a></li>
+<li><a href="http://www.supcourt.gov.sg/" target="_blank">Singapore</a></li>
+<li><a href="http://www.supremecourtus.gov/" target="_blank">United States of America</a></li>
+
+    </ul>
+</div>
+</div>
+<div id="left">
+<div class="single_content">
+<br>    
+<div align='right'><img src='https://elibrary.judiciary.gov.ph/assets/images/printer.png'>&nbsp;&nbsp;<a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocsfriendly/10/70583' target='_blank'>View printer friendly version</a></div>
+<br>
+   
+				(NAR) VOL. 26 NO. 2/ APRIL - JUNE 2015
+				<BR><BR>
+				<CENTER>				
+				<H2 style='background-color:#cccccc;padding-top:10px;padding-bottom:10px;'>
+				[ ICT Memorandum Circular No. 2015-001, April 27, 2015 ]</H2>
+				<H3>RULES AND REGULATIONS ON MIGRATING TO THE GOVERNMENT WEB HOSTING SERVICE (GWHS) OF THE DEPARTMENT OF SCIENCE AND TECHNOLOGY&RSQUO;S INFORMATION AND COMMUNICATIONS TECHNOLOGY OFFICE (DOST-ICT OFFICE)</H3>
+				</CENTER>
+				<BR><BR><div align="JUSTIFY"><center><i> Adopted: 27 April 2015</i><br><i> Date Filed: 15 June 2015</i></center><br><b>1. Background</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">1.1</div> </td> <td width="95%"> <div align="JUSTIFY">The development of ICT infrastructure under Chapter 5, Accelerating Infrastructure Development, of the Philippine Development Plan (PDP) 2011-2016 is being pursued to support e-government systems that will allow more effective exchange and processing of data across national government agencies and enhance the capability of the government to deliver services electronically directly to citizens.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">1.2</div> </td> <td> <div align="JUSTIFY">Under Section 2 (b) of Executive Order (EO) No. 47 (s. 2011), the DOST- ICT Office is mandated to provide information and communications technology infrastructure, information systems and resources to support the speedy and efficient enforcement of rules and delivery of accessible public services to the people.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">1.3</div> </td> <td> <div align="JUSTIFY">The government recognizes the need for greater security and robustness in the Internet technologies it uses as shown by the recent attacks on its websites at all levels of the government.</div> </td> </tr> </tbody></table><br><b>2. Definition of Terms</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">2.1 </div> </td> <td width="95%"> <div align="JUSTIFY"><b>Agency</b> – refers to any of the various units of government, including executive branch departments, an office, instrumentality or government- owned and/or controlled corporation (GOCC), which performs important tasks and cover a nationwide area of concern.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.2</div> </td> <td> <div align="JUSTIFY"><b>Content</b> – refers to data, either in the form of text, images, presentations, audio or visual files or both, or any other information-bearing medium that may be accessed by site visitors.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.3 </div> </td> <td> <div align="JUSTIFY"><b>Content Manager</b> – refers to an individual who is in charge of determining the content to be uploaded into the agency website.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.4</div> </td> <td> <div align="JUSTIFY"><b>CMS</b> – refers to Content Management System, which is a computer program that allows publishing, editing and modifying content, as well as maintenance from a central interface.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.5</div> </td> <td> <div align="JUSTIFY">Informational Websites – websites that present basic and limited information, including public policy and governance information, which are stored and accessible online. This refers to the Emerging Presence and the Enhanced Presence stages in the UN Web Index.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.6</div> </td> <td> <div align="JUSTIFY"><b>Instrumentalities</b> – refers to agencies under the administrative or technical supervision of national government agencies.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.7</div> </td> <td> <div align="JUSTIFY"><b>Sub-agency</b> – an entity under an agency that derives its budget directly from the agency.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.8</div> </td> <td> <div align="JUSTIFY"><b>Subdirectory</b> – refers to a directory below another directory in a hierarchy.<font color="#FF0000"><sup>[1]</sup></font></div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.9.</div> </td> <td> <div align="JUSTIFY"><b>Subdomain </b>– refers to an Internet domain that is part of a primary domain.<font color="#FF0000"><sup>[2]</sup></font></div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.10</div> </td> <td> <div align="JUSTIFY"><b>Transactional Websites</b> – refers to websites that transact with citizens and clients through web applications or services. It also refers to websites that fall under the Transactional Presence or Connected Presence stages in the UN Web Index.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.11</div> </td> <td> <div align="JUSTIFY"><b>UN Web Measure Index</b> – an index used by the United Nations to determine the level of sophistication and online presence of a given country. The Web Measure Index has four progressive stages: a.) Emerging Presence, where websites present basic and limited information; b.) Enhanced Presence, where public policy and governance information are stored and accessible online; c.) Transactional Presence, where bilateral interaction between the government and the citizen is possible; and d.) Connected Presence, where G2G, G2C and C2G interactions are all possible.<font color="#FF0000"><sup>[3]</sup></font></div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">2.12</div> </td> <td> <div align="JUSTIFY"><b>Webmaster</b> – refers to the individual who shall administer and take responsibility for account access to the agency website.</div> </td> </tr> <tr valign="TOP"> <td height="39"> <div align="JUSTIFY">2.13</div> </td> <td> <div align="JUSTIFY"><b>Website</b> – refers to a set of related pages on the Internet. A government website makes use of the gov.ph domain, and includes those that are equipped with online applications, services and databases.</div> </td> </tr> </tbody></table><br><b>3. Purpose</b><br><br>This Memorandum Circular is being issued to prescribe the rules and regulations on:<br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">3.1</div> </td> <td width="95%"> <div align="JUSTIFY">Migrating to the web hosting service of the DOST-ICT Office.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">3.2</div> </td> <td> <div align="JUSTIFY">Delineating the responsibilities of agencies covered with respect to GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">3.3</div> </td> <td> <div align="JUSTIFY">Compliance with technical guidelines issued as part of this Memorandum Circular.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">3.4</div> </td> <td> <div align="JUSTIFY">Schedule and order of priority for migration to GWHS.</div> </td> </tr> </tbody></table><br><b>4. Coverage</b><br><br>The current General Appropriations Act shall serve as a guide in classifying agencies.<br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td colspan="2"> <div align="JUSTIFY"><i> This Memorandum Circular is mandatory for the websites of:</i></div> </td> </tr> <tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">4.1</div> </td> <td width="95%"> <div align="JUSTIFY">National Government Agencies (NGAs), including instrumentalities under their control.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">4.2 </div> </td> <td> <div align="JUSTIFY">Government Financial Institutions (GFIs).</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">4.3</div> </td> <td> <div align="JUSTIFY">Government-Owned and -Controlled Corporations (GOCCs).</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">4.4</div> </td> <td> <div align="JUSTIFY">Inter-agency collaborations, programs and projects.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td colspan="2"> <div align="JUSTIFY"><i> The following bodies are encouraged to adopt the Memorandum Circular:</i></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">4.5</div> </td> <td> <div align="JUSTIFY">Constitutional bodies.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">4.6</div> </td> <td> <div align="JUSTIFY">Local Government Units (LGUs) and other instrumentalities under the LGUs’ control.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">4.7</div> </td> <td> <div align="JUSTIFY">Other autonomous branches of the government, including State Universities and Colleges (SUCs).</div> </td> </tr> </tbody></table><br><b>5. GWHS Services</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">5.1</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Web Hosting</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">5.1.1</div> </td> <td colspan="2"> <div align="JUSTIFY">Web Hosting shall include the provision of the necessary computing and network resources to government agencies, including inter-agency collaborations, programs and projects, to establish their Informational and/or Transactional Websites, including the provision of online services.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.1.2</div> </td> <td colspan="2"> <div align="JUSTIFY">All websites hosted under the GWHS shall be available 24 hours a day, seven days a week (24/7) under all foreseeable conditions.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.1.3</div> </td> <td colspan="2"> <div align="JUSTIFY">Client agencies may add their machines to the GWHS to avail of dedicated capacity, provided that administrative control is transferred to ICT Office and subject to additional guidelines to be issued by the ICT Office.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">5.2</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Content Management Systems</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.2.1</div> </td> <td colspan="2"> <div align="JUSTIFY">A selection of standard Content Management Systems (CMSs) for use under the GWHS shall be made available as listed in Annex A<font color="#FF0000"><sup>[*]</sup></font>.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">5.2.1.1</div> </td> <td width="85%"> <div align="JUSTIFY">The selection of standard CMSs shall be updated and expanded as necessary to include both open source and proprietary CMSs.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.2.2</div> </td> <td colspan="2"> <div align="JUSTIFY">All CMSs shall provide and use templates that conform with the Government Website Template Design (GWTD) specified in Annex C<font color="#FF0000"><sup>[*]</sup></font>.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.2.3</div> </td> <td colspan="2"> <div align="JUSTIFY">All standard CMSs shall implement an Application Programming Interface (API) to use the online services of DOST-ICT Office.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.2.4</div> </td> <td colspan="2"> <div align="JUSTIFY">Existing custom platforms may be integrated into the GWHS subject to the qualifying process prescribed in Annex B<font color="#FF0000"><sup>[*]</sup></font>.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">5.3</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Security Audit and Assessment</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.3.1</div> </td> <td colspan="2"> <div align="JUSTIFY">All websites not using the prescribed CMSs shall undergo security audit and assessment before being migrated and hosted under the GWHS. The security audit and assessment shall cover web applications, modules, extensions, plug-ins, and web services used by the agencies.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.3.2</div> </td> <td colspan="2"> <div align="JUSTIFY">Adverse findings during the security audit and assessment shall be forwarded to the agency for appropriate remedial action.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.3.3</div> </td> <td colspan="2"> <div align="JUSTIFY">The ICT Office shall also prescribe a list of allowed modules, extensions and plug-ins, which can be found in the project website (<a href="http://www.i.gov.ph/ao39)"> www.i.gov.ph/ao39). </a> Agencies that would like to use extensions not in the allowed list shall submit the name or a copy of the extension to the ICT Office for a security assessment.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.3.4</div> </td> <td colspan="2"> <div align="JUSTIFY">The security audit and assessment is a continuing activity. The ICT Office shall conduct a security inspection of each GWHS-hosted website and its attached services or applications to ensure that compliance with security standards is maintained. Both periodic and random checks shall be applied.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.3.5</div> </td> <td colspan="2"> <div align="JUSTIFY">The ICT Office reserves the right to install website monitoring and auditing tools to be used for checking and ensuring that overall website security is maintained at all times.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">5.4 </div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Service Training</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td colspan="3"> <div align="JUSTIFY">The ICT Office shall provide the necessary capability building assistance relative to the implementation of AO 39, such as:</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.4.1</div> </td> <td colspan="2"> <div align="JUSTIFY">Training for agency Content Managers for content creation, migration and maintenance.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.4.2</div> </td> <td colspan="2"> <div align="JUSTIFY">Training for agency Webmaster for the setting up and management of websites.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">5.4.3</div> </td> <td colspan="2"> <div align="JUSTIFY">Technical training workshops for accredited developers and trainers.</div> </td> </tr> </tbody></table><br><b>6. Responsibilities of Agencies</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">6.1</div> </td> <td colspan="2"> <div align="JUSTIFY"><b>Information and Communications Technology Office</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">6.1.1</div> </td> <td> <div align="JUSTIFY">The ICT Office shall ensure the 24/7 operation of the GWHS under all foreseeable conditions.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.2 </div> </td> <td> <div align="JUSTIFY">The ICT Office shall develop and implement policies, rules and regulations related to the implementation of migration to GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.3</div> </td> <td> <div align="JUSTIFY">The ICT Office shall provide technical and capacity building assistance to hosted government agency websites. It shall develop the Capability Building Guidelines for hosted agencies, which shall be attached as Annex E to this Memorandum Circular.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.4</div> </td> <td> <div align="JUSTIFY">The ICT Office shall encourage constitutional bodies, local government units and other autonomous branches of the government to get their websites under the GWHS. But it shall be undertaken at the instance of the said entities.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.5</div> </td> <td> <div align="JUSTIFY">The ICT Office shall be responsible for server administration and the maintenance of the GWHS. Hosted agency websites shall be accessible to the webmasters of the respective agencies, but the management of the server, appliances and other equipment, as well as other server maintenance procedures, shall be performed by the ICT Office.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.6</div> </td> <td> <div align="JUSTIFY">The ICT Office shall be responsible for compiling and uploading instructional materials and guidelines related to GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.7</div> </td> <td> <div align="JUSTIFY">The ICT Office shall be responsible for the security of the hosted websites. Any intrusion, defacement, unauthorized access or any other form of illegal access to the hosted website shall be the responsibility of the ICT Office.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.8</div> </td> <td> <div align="JUSTIFY">The ICT Office, through its operations team, shall facilitate the formation of a stakeholders group which shall serve as the forum for all stakeholders to raise issues, concerns, queries and recommendations regarding the service quality, operations, policies and any other matter related to the GWHS. The stakeholders group shall be composed of representatives from the ICT Office and the agencies with websites hosted under the GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.1.9 </div> </td> <td> <div align="JUSTIFY">The ICT Office shall annually assess the websites under the GWHS to determine the websites’ categorization under the UN Web Index.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">6.2</div> </td> <td colspan="2"> <div align="JUSTIFY"><b>Presidential Communications Development and Strategic Planning Office</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.2.1</div> </td> <td> <div align="JUSTIFY">The OP-PCDSPO shall be responsible for drafting the Unified Web Content Policy.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.2.2</div> </td> <td> <div align="JUSTIFY">The OP-PCDSPO shall be responsible for monitoring the content posted in GWHS-hosted websites.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.2.3</div> </td> <td> <div align="JUSTIFY">The OP-PCDSPO shall be responsible for content creation, migration and maintenance training.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">6.3</div> </td> <td colspan="2"> <div align="JUSTIFY"><b>Agencies Covered by AO 39 and Other Hosted Agencies</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.1</div> </td> <td> <div align="JUSTIFY">The agencies shall ensure compliance with AO 39 (s. 2013) and migrate their websites to the GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.2</div> </td> <td> <div align="JUSTIFY">Any new work on their websites of any kind shall be implemented without prejudice to or interference with AO 39.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.3</div> </td> <td> <div align="JUSTIFY">The agencies shall produce and regularly update the content of their websites. Any information or content posted in the websites shall be the responsibility of the respective agencies.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.4</div> </td> <td> <div align="JUSTIFY">The agencies shall develop their own online services to be offered through their respective websites, subject to prevailing policies, rules and regulations of the government.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.5</div> </td> <td> <div align="JUSTIFY">The agencies shall implement the use of digital signatures in compliance with EO 810 (s. 2009) in the online services of government agencies.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.6</div> </td> <td> <div align="JUSTIFY">The agencies shall provide the ICT Office with the names and contact information of their designated webmasters, which the respective agencies shall keep updated at all times.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.7</div> </td> <td> <div align="JUSTIFY">The agencies shall employ and designate their webmasters with regular plantilla positions.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">6.3.8</div> </td> <td> <div align="JUSTIFY">The agencies shall report to ICT Office all cyber security incidents detected, suspected or reported by third parties or through regular monitoring activities performed by their MIS or equivalent unit.</div> </td> </tr> </tbody></table><br><b>7. Migration Procedure</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">7.1 </div> </td> <td colspan="2"> <div align="JUSTIFY"><b>General Procedure</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">7.1.1</div> </td> <td width="90%"> <div align="JUSTIFY">The migration to GWHS shall be for hosting the websites of agencies covered in Section 4 of this Memorandum Circular.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.2</div> </td> <td> <div align="JUSTIFY">Migration shall be accomplished within one (1) year from the effectivity of AO 39 (s. 2013).</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.3</div> </td> <td> <div align="JUSTIFY">Before migration, agencies shall fill out the Website Migration Survey issued by the ICT Office. The Website Migration Survey shall be used to determine the specifications and needs of each website migrating to the GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.4</div> </td> <td> <div align="JUSTIFY">Agencies must meet the Technical and Security Guidelines for GWHS, which shall be issued by the ICT Office and attached to this Memorandum Circular as Annex D, and the GWTD.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.5</div> </td> <td> <div align="JUSTIFY">Agencies that do not have websites from the time AO 39 was issued shall use the prescribed CMSs for their websites.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.6</div> </td> <td> <div align="JUSTIFY">Agencies migrating to the GWHS shall be responsible for transferring their data into the ICT Office CMSs. The website shall then be transferred by the agency and ICT Office personnel to the ICT Office data center, which shall store the website in its staging server while at the same time subjecting it to security audit and assessment.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.7</div> </td> <td> <div align="JUSTIFY">Any problems or issues resulting from the security audit and assessment shall be forwarded to the agency concerned. The agency shall be given 15 days to comply with the recommendations, subject to such extensions as the ICT Office may provide. Once the agency has complied with all recommendations and the website has passed the security audit and assessments, the website shall be published online.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.8</div> </td> <td> <div align="JUSTIFY">Agencies equipped with their own servers and equipment may co- locate the same with the ICT Office, subject to guidelines to be developed by the latter. The ICT Office shall have access to servers and equipment for purposes of monitoring. The server security and content shall be the responsibility of the agency.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.9</div> </td> <td> <div align="JUSTIFY">The ICT Office shall regularly conduct backups and shall implement redundancy mechanisms to ensure that the websites and the data are secure and protected. Agencies, however, may choose to maintain their own separate website and data backups.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.10</div> </td> <td> <div align="JUSTIFY">The ICT Office will coordinate with the agency’s designated webmaster or chief information officer, or their designated representatives.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.11</div> </td> <td> <div align="JUSTIFY">Existing sub-agency websites shall be migrated to the GWHS. These shall be presented as separate subdirectories of their agency website. These sub-agency websites may be separately managed by different webmasters, depending on the existing agency policies. If the sub-agency websites are managed by separate webmasters, the sub-agencies must provide the ICT Office with an updated document containing the contact information of the sub-agency webmasters.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.1.12</div> </td> <td> <div align="JUSTIFY">Agencies with transactional websites that cannot be migrated using the CMSs identified by the ICT Office in Annex A may use their custom platform, subject to the vetting process in Section 5.3. If the transactional website requires licenses to install and run the platform, the licenses shall be provided by the agency to the ICT Office.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">7.2</div> </td> <td colspan="2"> <div align="JUSTIFY"><b>Migration Schedule</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.2.1</div> </td> <td> <div align="JUSTIFY">All agencies covered by this Memorandum Circular are required to completely migrate their websites to the GWHS within one (1) year from the effectivity of AO 39 (s. 2013).</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.2.2</div> </td> <td> <div align="JUSTIFY">Agencies with existing contracts with web hosting service providers shall not renew their contracts and are required to notify the ICT Office about their circumstances. They must also refrain from entering into any new web hosting contracts.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.2.3</div> </td> <td> <div align="JUSTIFY">Agencies currently in the process of procurement of services for website development and website hosting or any other work that may impede migration or interfere with the implementation of AO 39 (s. 2013) shall determine whether the Terms of Reference (TOR) governing the procurement prescribes liabilities for termination at the current stage of procurement, as of the time this Memorandum Circular is issued. If no liabilities shall be incurred, the agency must terminate the contract. If a.) liabilities may be incurred by terminating the procurement, b.) if rights have already been vested on the web hosting contractors or c.) if the contract or obligations have already been perfected, the existing contract and its corresponding rights and obligations shall be respected.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">7.2.4</div> </td> <td> <div align="JUSTIFY">Agencies covered by existing contractual obligations with third party web hosting providers and agencies that have perfected their contracts for procurement have the option to undertake parallel web hosting. Under parallel web hosting, the agency’s website shall be hosted by the third party contractor, while simultaneously being migrated to the GWHS. Upon termination of the existing contract, the migrated copy of the website under the GWHS shall be hosted online.</div> </td> </tr> </tbody></table><br><b>8. Cost Related Concerns</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">8.1</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>GWHS Operations</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">8.1.1</div> </td> <td colspan="2"> <div align="JUSTIFY">The GWHS shall be managed, operated and maintained by the ICT Office, without prejudice to the exercise of its powers to contract with competent third parties that may provide services for or related to the GWHS.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.1.2</div> </td> <td colspan="2"> <div align="JUSTIFY">The ICT Office shall provide help desk services to agency websites hosted by GWHS.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">8.2</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Cost of Operation</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.2.1</div> </td> <td colspan="2"> <div align="JUSTIFY">The cost of operating the GWHS shall be included by the ICT Office in its annual appropriations for personnel services, capital outlay and its maintenance and other operating expenses.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.2.2</div> </td> <td colspan="2"> <div align="JUSTIFY">Capital expenditures for additional servers and other equipment, licenses, consulting services, training and other expenses related to the GWHS, depending on the needs of the migrated sites, shall be provided by the ICT Office and shall be included in its budget.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.2.3</div> </td> <td colspan="2"> <div align="JUSTIFY">The ICT Office may charge fees from the hosted agencies for the use of its facilities and services. The fees shall be limited to a cost recovery basis to fund its variable expenses, in accordance with AO 31 (s. 2012) and AO 39 (s. 2013). Any fees that may be charged shall be applied during the succeeding annual budget. If the succeeding annual budget has already been deliberated, the fees shall be applied in the next succeeding annual budget.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY">8.3</div> </td> <td colspan="3"> <div align="JUSTIFY"><b>Use of Migration Fund</b></div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td colspan="3"> <div align="JUSTIFY">The ICT Office shall set aside a Website Migration Fund to be sourced from the e-Gov Fund, for use in assisting government agencies in migrating their websites to the GWHS. Subsequent guidelines will be issued to govern the disbursement of the migration fund.</div> </td> </tr> <tr><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td><td valign="top"><br></td></tr><tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.1</div> </td> <td colspan="2"> <div align="JUSTIFY">Agencies with existing budget appropriations for the maintenance of their websites shall use their available funds, to be supplemented by the Website Migration Fund only as necessary.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2</div> </td> <td colspan="2"> <div align="JUSTIFY">Procedure for Availing Funds</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td width="5%"> <div align="JUSTIFY">8.3.2.1</div> </td> <td width="85%"> <div align="JUSTIFY">Only agencies availing of the GWHS may apply for the funds.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2.2</div> </td> <td> <div align="JUSTIFY">The Website Migration Fund shall only be used as payment for services of the ICT Office to be performed relative to migrating the website.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2.3</div> </td> <td> <div align="JUSTIFY">The migration survey and migration checklist shall be used as the basis for the costing plan governing the use of funds. The costing plan shall be made by the ICT Office on behalf of government agencies availing of the fund and shall detail the amount to be reimbursed to the ICT Office from the fund for services rendered by the ICT Office.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2.4</div> </td> <td> <div align="JUSTIFY">Prioritization shall be based on the date of application for the funds. In allocating funds for the agencies, the type of website being migrated shall be taken into consideration.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2.5</div> </td> <td> <div align="JUSTIFY">Emerging Presence and Enhanced Presence websites may avail of up to Php20,000.00.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY"></div> </td> <td> <div align="JUSTIFY">8.3.2.6 </div> </td> <td> <div align="JUSTIFY">Transactional Presence and Connected Presence websites may avail of up to Php150,000.00.</div> </td> </tr> </tbody></table><br><b>9. Issuance of Technical Guidelines</b><br><br><table  ="" border="0" cellpadding="0" cellspacing="0" width="100%"> <tbody><tr valign="TOP"> <td width="5%"> <div align="JUSTIFY">9.1</div> </td> <td> <div align="JUSTIFY">The ICT Office may issue other technical guidelines relative to website migration and the GWHS as may be necessary.</div> </td> </tr> <tr valign="TOP"> <td> <div align="JUSTIFY">9.2</div> </td> <td> <div align="JUSTIFY">Compliance with the Government Website Template Design, Technical and Security Guidelines and Capability Building Guidelines, or Annexes C, D and E, respectively, as well as other guidelines that may be issued relative to the GWHS, is mandatory for all agencies covered by this Memorandum Circular.</div> </td> </tr> </tbody></table><br><br><b>10. Domain and Naming Convention</b><br><br>All websites hosted by the GWHS will be hosted under the domain name of gov.ph and its various subdomains and subdirectories as may be defined by existing Memorandum Circulars and future issuances.<br><br><b>11. Repealing Clause</b><br><br>All Memorandum Circulars, rules and regulations or parts thereof issued by the Commission on ICT (forerunner of ICT Office) and the National Computer Center (made part of ICT Office) that are inconsistent with the provisions of this Memorandum Circular are hereby repealed, amended or modified accordingly.<br><br><b>12. Separability Clause</b><br><br>If any provision of this Memorandum Circular is declared invalid or unconstitutional, the other provisions unaffected shall remain valid and subsisting.<br><br><b>13. Effectivity</b><br><br>This Memorandum Circular shall take effect 15 days after its publication in the Official Gazette or in a newspaper of general circulation.&nbsp; <br><br><div align="center">Recommending Approval: <br><br>(SGD) DENIS F. VILLORENTE <i> </i><br><i>Deputy Executive Director for E-Government</i>&nbsp; <br><br>Approved by:<br></div><br><center>(SGD) USEC. LOUIS NAPOLEON C. CASAMBRE<br><i> Executive Director</i></center><br><br><hr align="LEFT" noshade="" size="1" width="60%"><sup style="COLOR: RGB(255, 0, 0);">[1]</sup> “Subdirectory.” Oxford Dictionary. Oxford University Press. Web. 23 October 2013.<br><br><sup style="COLOR: RGB(255, 0, 0);">[2]</sup> “Subdomain.” Oxford Dictionary. Oxford University Press. Web. 23 October 2013.<br><br><sup style="COLOR: RGB(255, 0, 0);">[3]</sup> “Web Measure.” UN Public Administrations Programme. United Nations. Web. 23 October 2013.<br><br><sup style="COLOR: RGB(255, 0, 0);">[*]</sup> Text Available at Office of the National Administrative Register, U.P. Law Center, U.P. Diliman, Quezon City.</div>
+				  
+
+
+  
+</div>
+</div>
+</div>
+<!-- footer template -->
+<div id="appendix" class="clearfix">
+<div class="app_widget">
+<!-- sidebar_bottom_left -->
+</div>
+
+<!-- Comment out to remove Find Widget in sidebar bottom left-->
+<!--
+<div class="widget">
+<h4>Find it!</h4>
+-->
+
+<div id="credits"><center>&copy; Supreme Court E-Library 2019<br />
+This website was designed and developed, and is maintained, by the E-Library Technical Staff in collaboration with the Management Information Systems Office.</center></div>
+</div>
+
+</div>
+
+<!-- <script src="https://elibrary.judiciary.gov.ph/assets/js/jquery-3.3.1.js"></script> -->
+<!-- <script src="https://elibrary.judiciary.gov.ph/assets/js/jquery-confirm.min.js"></script> -->
+
+<!-- <script>
+var jq = jQuery.noConflict();
+    // Checks if first time to visit the site and displays a popup if it is.
+    if(sessionStorage.getItem('firstVisit')){
+        sessionStorage.setItem('firstVisit','1');
+    }else{
+        sessionStorage.setItem('firstVisit','0');
+    }
+    jq(document).ready(function(){
+        if(sessionStorage.getItem('firstVisit') === "0")
+        {
+            jq.alert({
+                icon: 'fas fa-exclamation-triangle',
+                title: 'NOTICE',
+                animation: 'scale',
+                closeAnimation: 'zoom',
+                animationBounce: 2.5,
+                animationSpeed: 500,
+                buttons:{
+                    gotIt: {
+                        text: '<b>Click Here!</b>',
+                    }
+                },
+                boxWidth: '40%',
+                useBootstrap: false,
+                content: ''+
+                '<ol>'+
+                '<li><i>(05-02-2019)</i> Registration for a new E-library account is currently unavailable. However, existing accounts may still be used and accessed. We apologize for any inconvenience.</li>'+						
+                '</ol>',
+                theme: 'custom',
+            });
+        }
+    });
+</script>-->
+
+</body>
+</html>
